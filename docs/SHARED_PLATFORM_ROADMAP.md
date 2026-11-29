@@ -8,6 +8,8 @@ The language catalog and platform language selectors are implemented. The Ask AI
 
 Keep app-specific screens, storage adapters, and wording native to each app. Share behavior, policy, data contracts, configuration, and reusable domain logic where doing so is safe and maintainable.
 
+Platform-specific requirements are maintained separately: [Apple platform reference](APPLE_PLATFORM_REFERENCE.md), [Android platform reference](ANDROID_PLATFORM_REFERENCE.md), [iPadOS optimization reference](IPADOS_OPTIMIZATION_REFERENCE.md), and [Android Material 3 Expressive reference](../design-system/ANDROID_M3_EXPRESSIVE.md). Do not force the same UI toolkit or AI provider across platforms.
+
 ## 1. Shared Ask AI contract
 
 Canonical configuration: `ai/ask-ai.json`.
@@ -68,14 +70,16 @@ No Gemini key or other provider credential may be included in Android resources,
 ## 4. Platform client responsibilities
 
 ### Android
-- Native Compose presentation.
+- Native Compose presentation using Material 3 / Material 3 Expressive where appropriate.
+- Choose on-device Gemini Nano/AICore, cloud Gemini through a protected server integration, or Android AppFunctions according to capability, API maturity, user consent, and device support. See `ANDROID_PLATFORM_REFERENCE.md`.
 - Shared request/response models and policy constants generated or consumed from the canonical contract.
 - Consent shown before any context transmission.
 - Backend-only network client; no direct Gemini calls.
 - Per-app history isolation and deletion.
 
 ### iOS and iPadOS
-- Native SwiftUI presentation with layouts designed for both iPhone and iPad, not simply stretched.
+- Native SwiftUI presentation with layouts designed for iPhone, iPhone Duo foldable states, and iPad/iPadOS 26 windowing—not simply stretched.
+- Use App Intents for system discoverability and actions; use Foundation Models for suitable on-device AI tasks when supported. Siri AI and Apple Intelligence availability must be checked at runtime. See `APPLE_PLATFORM_REFERENCE.md`.
 - Same request/response schema, consent steps, limits, error states, and history semantics as Android.
 - Backend-only network client; no direct Gemini calls.
 - Per-app history isolation and deletion.
@@ -120,7 +124,7 @@ Consuming app repositories should additionally run their native Android and Xcod
 1. Freeze and review the shared contracts and privacy rules.
 2. Implement and deploy the authenticated backend proxy with server-side secrets, validation, consent checks, and rate limits.
 3. Integrate FileWall Android; test file selection, consent, references, history isolation, and failure states.
-4. Integrate FileWall iOS/iPadOS and verify behavioral parity.
+4. Integrate FileWall iOS/iPadOS, including iPadOS 26 windowing and supported iPhone Duo behavior, and verify behavioral parity.
 5. Integrate Cash Memer Android and iOS using app-specific adapters and isolated histories.
 6. Remove old duplicated clients only after each replacement is tested. Inventory existing behavior first; do not delete working features during migration.
 7. Add watch support only after phone/tablet behavior is stable and the use case is validated.
