@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "statusValues": ["implemented", "partial", "planned", "not-applicable", "needs-verification"],
+  "platforms": ["android", "ios", "ipados", "watchos"],
+  "features": [
+    {
+      "id": "language-catalog",
+      "name": "Shared language catalog",
+      "owner": "kit",
+      "status": {"android": "implemented", "ios": "implemented", "ipados": "implemented", "watchos": "needs-verification"}
+    },
+    {
+      "id": "language-selector",
+      "name": "Native language selector",
+      "owner": "kit",
+      "status": {"android": "implemented", "ios": "implemented", "ipados": "implemented", "watchos": "needs-verification"}
+    },
+    {
+      "id": "ask-ai-contract",
+      "name": "Shared Ask AI contract",
+      "owner": "kit",
+      "status": {"android": "planned", "ios": "planned", "ipados": "planned", "watchos": "planned"}
+    },
+    {
+      "id": "consent-management",
+      "name": "Shared consent semantics",
+      "owner": "kit",
+      "status": {"android": "planned", "ios": "planned", "ipados": "planned", "watchos": "planned"}
+    },
+    {
+      "id": "settings-schema",
+      "name": "Shared settings schema",
+      "owner": "kit",
+      "status": {"android": "planned", "ios": "planned", "ipados": "planned", "watchos": "planned"}
+    },
+    {
+      "id": "notifications",
+      "name": "Notification preference semantics",
+      "owner": "kit",
+      "status": {"android": "planned", "ios": "planned", "ipados": "planned", "watchos": "planned"}
+    },
+    {
+      "id": "background-sync",
+      "name": "Background task and sync semantics",
+      "owner": "kit",
+      "status": {"android": "planned", "ios": "planned", "ipados": "planned", "watchos": "planned"}
+    }
+  ],
+  "rule": "Never mark a platform implemented solely because a contract exists. Verify the consuming app implementation and tests."
+}
