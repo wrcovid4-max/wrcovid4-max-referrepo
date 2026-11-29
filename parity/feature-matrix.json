@@ -3,48 +3,23 @@
   "statusValues": ["implemented", "partial", "planned", "not-applicable", "needs-verification"],
   "platforms": ["android", "ios", "ipados", "watchos"],
   "features": [
-    {
-      "id": "language-catalog",
-      "name": "Shared language catalog",
-      "owner": "kit",
-      "status": {"android": "implemented", "ios": "implemented", "ipados": "implemented", "watchos": "needs-verification"}
-    },
-    {
-      "id": "language-selector",
-      "name": "Native language selector",
-      "owner": "kit",
-      "status": {"android": "implemented", "ios": "implemented", "ipados": "implemented", "watchos": "needs-verification"}
-    },
-    {
-      "id": "ask-ai-contract",
-      "name": "Shared Ask AI contract",
-      "owner": "kit",
-      "status": {"android": "planned", "ios": "planned", "ipados": "planned", "watchos": "planned"}
-    },
-    {
-      "id": "consent-management",
-      "name": "Shared consent semantics",
-      "owner": "kit",
-      "status": {"android": "planned", "ios": "planned", "ipados": "planned", "watchos": "planned"}
-    },
-    {
-      "id": "settings-schema",
-      "name": "Shared settings schema",
-      "owner": "kit",
-      "status": {"android": "planned", "ios": "planned", "ipados": "planned", "watchos": "planned"}
-    },
-    {
-      "id": "notifications",
-      "name": "Notification preference semantics",
-      "owner": "kit",
-      "status": {"android": "planned", "ios": "planned", "ipados": "planned", "watchos": "planned"}
-    },
-    {
-      "id": "background-sync",
-      "name": "Background task and sync semantics",
-      "owner": "kit",
-      "status": {"android": "planned", "ios": "planned", "ipados": "planned", "watchos": "planned"}
-    }
+    {"id":"language-catalog","name":"Shared language catalog","owner":"kit","status":{"android":"implemented","ios":"implemented","ipados":"implemented","watchos":"needs-verification"}},
+    {"id":"language-selector","name":"Native language selector","owner":"kit","status":{"android":"implemented","ios":"implemented","ipados":"implemented","watchos":"needs-verification"}},
+    {"id":"ask-ai-contract","name":"Shared Ask AI contract","owner":"kit","status":{"android":"planned","ios":"planned","ipados":"planned","watchos":"planned"}},
+    {"id":"consent-management","name":"Shared consent semantics","owner":"kit","status":{"android":"planned","ios":"planned","ipados":"planned","watchos":"planned"}},
+    {"id":"settings-schema","name":"Shared settings schema","owner":"kit","status":{"android":"planned","ios":"planned","ipados":"planned","watchos":"planned"}},
+    {"id":"notifications","name":"Notification preference semantics","owner":"kit","status":{"android":"planned","ios":"planned","ipados":"planned","watchos":"planned"}},
+    {"id":"background-sync","name":"Background task and sync semantics","owner":"kit","status":{"android":"planned","ios":"planned","ipados":"planned","watchos":"planned"}},
+    {"id":"core-domain-contracts","name":"Shared domain, date, money, identifier, and error contracts","owner":"kit","status":{"android":"needs-verification","ios":"needs-verification","ipados":"needs-verification","watchos":"needs-verification"}},
+    {"id":"networking-baseline","name":"Typed networking, timeout, cancellation, retry, and redaction baseline","owner":"kit","status":{"android":"needs-verification","ios":"needs-verification","ipados":"needs-verification","watchos":"needs-verification"}},
+    {"id":"design-system","name":"Shared design tokens and native accessibility guidance","owner":"kit","status":{"android":"needs-verification","ios":"needs-verification","ipados":"needs-verification","watchos":"needs-verification"}},
+    {"id":"automated-contract-tests","name":"Shared contract validation","owner":"kit","status":{"android":"needs-verification","ios":"needs-verification","ipados":"needs-verification","watchos":"needs-verification"}},
+    {"id":"versioned-releases","name":"Shared kit semantic version and migration policy","owner":"kit","status":{"android":"needs-verification","ios":"needs-verification","ipados":"needs-verification","watchos":"needs-verification"}},
+    {"id":"ipados-adaptive-layout","name":"Adaptive iPad layouts and multi-column navigation","owner":"consumer-app","status":{"android":"not-applicable","ios":"needs-verification","ipados":"needs-verification","watchos":"not-applicable"}},
+    {"id":"ipados-multitasking","name":"Resizable windows, Stage Manager, scene lifecycle, and state restoration","owner":"consumer-app","status":{"android":"not-applicable","ios":"needs-verification","ipados":"needs-verification","watchos":"not-applicable"}},
+    {"id":"ipados-keyboard-pointer","name":"Hardware keyboard, shortcuts, pointer, and trackpad support","owner":"consumer-app","status":{"android":"not-applicable","ios":"needs-verification","ipados":"needs-verification","watchos":"not-applicable"}},
+    {"id":"ipados-pencil-scribble","name":"Apple Pencil drawing and Scribble text entry where applicable","owner":"consumer-app","status":{"android":"not-applicable","ios":"needs-verification","ipados":"needs-verification","watchos":"not-applicable"}},
+    {"id":"ipados-accessibility","name":"iPadOS VoiceOver, Dynamic Type, RTL, and adaptive accessibility","owner":"consumer-app","status":{"android":"not-applicable","ios":"needs-verification","ipados":"needs-verification","watchos":"not-applicable"}}
   ],
-  "rule": "Never mark a platform implemented solely because a contract exists. Verify the consuming app implementation and tests."
+  "rule": "Never mark a platform implemented solely because a contract, design reference, or CI validator exists. Verify the consuming app implementation and tests; keep iOS and iPadOS status separate."
 }
