@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "dateTime": {
+    "wireFormat": "ISO-8601",
+    "persistedInstantTimezone": "UTC",
+    "requireExplicitOffset": true,
+    "localeFormattedMachineDatesAllowed": false
+  },
+  "money": {
+    "amountType": "integer-minor-units",
+    "currency": "ISO-4217",
+    "floatingPointAmountAllowed": false
+  },
+  "identifiers": {
+    "defaultType": "opaque-string",
+    "caseSensitive": true
+  },
+  "networking": {
+    "httpsRequired": true,
+    "disableCertificateValidationAllowedInProduction": false,
+    "requireTimeouts": true,
+    "requireCancellation": true,
+    "retryOnlyIdempotentOperations": true,
+    "boundedExponentialBackoffWithJitter": true,
+    "requireResponseSizeLimit": true,
+    "requireTypedDecoding": true,
+    "sensitiveLogging": "redact"
+  },
+  "errors": {
+    "requiredFields": ["code", "messageKey", "retryable"],
+    "optionalFields": ["requestId", "fieldErrors"],
+    "rawServerMessageMayBeShown": false,
+    "stackTraceMayBeShown": false
+  },
+  "validation": {
+    "separateSyntaxAndSemanticRules": true,
+    "validateAtTrustBoundaries": true,
+    "clientValidationIsSecurityBoundary": false
+  },
+  "compatibility": {
+    "ignoreUnknownOptionalFields": true,
+    "unknownEnumFallbackRequired": true,
+    "breakingChangesRequireMigration": true
+  },
+  "privacy": {
+    "appDataIsolationRequired": true,
+    "leastPrivilegeFileAccess": true,
+    "secretsInClientConfigAllowed": false
+  }
+}
