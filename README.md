@@ -30,3 +30,14 @@ Each app still needs its own translations. The kit only handles the language lis
 - `scripts/generate.py`: builds the code from the list, and sets up each app
 - `src/main/java/com/wrcovid/kit/language/`: Android language code and the selector
 - `ios/LanguageKit/`: iOS language list (`LanguageKit`) and globe menu (`LanguageKitUI`)
+
+## Shared app architecture
+
+This repository is the source of truth for shared behavior and contracts used by FileWall, Cash Memer, and future consuming apps.
+
+- Read [AGENTS.md](AGENTS.md) before every task in a consuming app, regardless of task size.
+- [Shared platform roadmap](docs/SHARED_PLATFORM_ROADMAP.md) defines Ask AI, consent/privacy, backend, settings parity, verification, and rollout requirements.
+- [ai/ask-ai.json](ai/ask-ai.json) is the canonical Ask AI policy and request/response contract. It is currently a contract, not a deployed backend or working client.
+- [Kit validation workflow](.github/workflows/kit-validation.yml) validates shared JSON/Python contracts and builds the Swift package.
+
+Do not ship provider API keys in client apps. Ask AI must use an authenticated server-side proxy and enforce consent and privacy rules on the server.
