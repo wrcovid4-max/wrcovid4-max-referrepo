@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "status": "contract-only",
+  "description": "Canonical cross-platform Ask AI policy. Backend and app clients must enforce this contract before production use.",
+  "supportedApps": ["filewall", "cash-memer"],
+  "platforms": ["android", "ios", "ipados", "watchos"],
+  "provider": {
+    "name": "gemini",
+    "transport": "server-proxy-only",
+    "clientMayCallProviderDirectly": false,
+    "apiKeyMayBeShippedInClient": false
+  },
+  "privacy": {
+    "defaultContextAccess": "deny",
+    "explicitConsentRequiredBeforeSendingAnyUserFileContent": true,
+    "hiddenOrProtectedContentRequiresSeparateExplicitConsent": true,
+    "consentMustBeSpecificToTheSelectedContentAndPurpose": true,
+    "allowUserToCancelBeforeTransmission": true,
+    "sendOnlyMinimumNecessaryContext": true,
+    "excludeUnselectedFiles": true,
+    "excludeCredentialsAndSecrets": true,
+    "doNotUseContentForModelTrainingByDefault": true,
+    "doNotLogRawFileContent": true,
+    "doNotPersistContextOnBackendByDefault": true,
+    "historyStoredPerApp": true,
+    "historyDeletionMustBeAvailable": true
+  },
+  "limits": {
+    "maxQuestionCharacters": 12000,
+    "maxContextCharacters": 100000,
+    "maxSuggestedQuestions": 4,
+    "requestTimeoutSeconds": 60
+  },
+  "consent": {
+    "requiredBeforeRequest": true,
+    "textKeys": {
+      "title": "ask_ai_consent_title",
+      "body": "ask_ai_consent_body",
+      "send": "ask_ai_consent_send",
+      "cancel": "ask_ai_consent_cancel",
+      "hiddenContentWarning": "ask_ai_hidden_content_warning"
+    }
+  },
+  "disclaimerTextKey": "ask_ai_disclaimer",
+  "request": {
+    "requiredFields": [
+      "schemaVersion",
+      "requestId",
+      "appId",
+      "platform",
+      "languageTag",
+      "question",
+      "context",
+      "consent"
+    ],
+    "fields": {
+      "schemaVersion": "integer",
+      "requestId": "string",
+      "appId": "string",
+      "platform": "android|ios|ipados|watchos",
+      "languageTag": "BCP-47 language tag",
+      "question": "string",
+      "context": "array of explicitly selected content items",
+      "consent": "explicit consent record"
+    },
+    "contextItemFields": [
+      "itemId",
+      "displayName",
+      "mimeType",
+      "content",
+      "sourceKind"
+    ],
+    "consentFields": [
+      "granted",
+      "scope",
+      "timestamp"
+    ]
+  },
+  "response": {
+    "requiredFields": [
+      "schemaVersion",
+      "requestId",
+      "status",
+      "answer",
+      "references",
+      "suggestedQuestions"
+    ],
+    "statusValues": ["success", "blocked", "rate_limited", "error"],
+    "referenceFields": ["itemId", "displayName", "pageOrLocation"],
+    "suggestedQuestionsType": "array-of-strings",
+    "mustNotInventReferences": true
+  },
+  "settings": {
+    "sharedSettingsKeys": [
+      "ask_ai_enabled",
+      "ask_ai_consent",
+      "ask_ai_history",
+      "ask_ai_clear_history"
+    ],
+    "nativePresentation": true,
+    "behaviorMustMatchAcrossPlatforms": true
+  },
+  "backendRequirements": {
+    "authenticationRequired": true,
+    "appAllowlistRequired": true,
+    "serverSideRateLimitingRequired": true,
+    "inputValidationRequired": true,
+    "consentValidationRequired": true,
+    "secretsStoredInServerSecretManager": true,
+    "rawContextLoggingForbidden": true,
+    "providerKeyRotationRequired": true
+  }
+}
