@@ -4,7 +4,10 @@ The tokens in [design-tokens.json](design-tokens.json) define shared intent and 
 
 ## Native implementation
 
-- Android should use Material/platform-native semantics and Compose components where appropriate.
+- Apple platform specifics, including iPhone Duo and iPadOS 26, are in [APPLE_PLATFORM_REFERENCE.md](../docs/APPLE_PLATFORM_REFERENCE.md) and [IPADOS_OPTIMIZATION_REFERENCE.md](../docs/IPADOS_OPTIMIZATION_REFERENCE.md).
+- Android Material 3 Expressive and foldable-specific guidance is in [ANDROID_M3_EXPRESSIVE.md](ANDROID_M3_EXPRESSIVE.md) and [ANDROID_PLATFORM_REFERENCE.md](../docs/ANDROID_PLATFORM_REFERENCE.md).
+
+- Android should use Material 3 / Material 3 Expressive semantics and supported Compose components where appropriate; see the Android-specific reference.
 - iOS and iPadOS should use SwiftUI/UIKit native controls and system behaviors.
 - Share semantic roles, spacing, typography intent, state meaning, and accessibility requirements—not a forced pixel-identical rendering.
 - Use system font styles and scaling. A brand typeface may be used for selected display/brand roles only if legibility, localization, and Dynamic Type remain sound.
