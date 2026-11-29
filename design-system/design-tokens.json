@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "principles": {
+    "nativeControlsPreferred": true,
+    "accessibilityOverridesTokens": true,
+    "contentDrivenSizing": true,
+    "avoidDecorativeShadows": true
+  },
+  "spacing": {
+    "baseUnit": 4,
+    "componentGap": 12,
+    "sectionGap": 24,
+    "majorSectionGap": 32,
+    "mobileHorizontalMargin": 16,
+    "tabletHorizontalMargin": {"min": 24, "max": 32}
+  },
+  "shape": {
+    "cardRadius": 16,
+    "popoverRadius": 16
+  },
+  "components": {
+    "cardPadding": 16,
+    "cardGap": 12,
+    "popoverWidth": {"min": 280, "preferredMax": 320, "absoluteMax": 360},
+    "popoverPadding": 8,
+    "menuRowHeight": {"min": 44, "max": 48},
+    "menuIconSize": {"min": 18, "max": 20}
+  },
+  "typography": {
+    "platformTextStylesPreferred": true,
+    "dynamicTypeOrFontScalingRequired": true,
+    "fixedTextSizesForAccessibilityCriticalContentAllowed": false
+  },
+  "accessibility": {
+    "minimumTouchTargetPoints": 44,
+    "respectSystemTextScaling": true,
+    "respectReduceMotion": true,
+    "neverUseColorAsOnlyStatusSignal": true,
+    "supportScreenReaders": true,
+    "supportKeyboardNavigationWhereAvailable": true
+  }
+}
