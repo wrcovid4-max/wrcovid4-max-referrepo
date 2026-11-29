@@ -12,7 +12,10 @@ Shared reference kit and cross-platform contracts for FileWall, Cash Memer, and 
 - [Settings schema](settings/settings-schema.json).
 - [Notifications and background work](docs/NOTIFICATIONS_AND_BACKGROUND.md).
 - [Feature parity matrix](parity/feature-matrix.json) and [parity rules](parity/PARITY_RULES.md).
-- [iPadOS optimization reference](docs/IPADOS_OPTIMIZATION_REFERENCE.md) — mandatory guidance for iPad-targeted consumer features.
+- [Apple platform reference](docs/APPLE_PLATFORM_REFERENCE.md) — iPhone, iPhone Duo, iPadOS 26, Apple Intelligence, Siri AI, App Intents, and Foundation Models.
+- [Android platform reference](docs/ANDROID_PLATFORM_REFERENCE.md) — Gemini, Gemini Nano, AppFunctions, Pixel Fold/foldables, and adaptive Android.
+- [iPadOS optimization reference](docs/IPADOS_OPTIMIZATION_REFERENCE.md) — detailed iPadOS 26+ layout, windowing, and input requirements.
+- [Android Material 3 Expressive reference](design-system/ANDROID_M3_EXPRESSIVE.md) — Android-only design system guidance.
 - [Versioning and releases](docs/VERSIONING_AND_RELEASES.md), [VERSION](VERSION), and [CHANGELOG](CHANGELOG.md).
 - [Contract testing](tests/README.md).
 
@@ -36,7 +39,9 @@ The kit owns the language catalog and selector foundations; each consumer owns i
 - Keep Android and Apple UI native. Share contracts, policies, semantics, and domain rules—not a forced common UI runtime.
 - Use authenticated server-side services for provider calls. Never ship provider API keys in clients.
 - Treat privacy, consent, app-data isolation, accessibility, and platform parity as requirements.
-- iPad apps must be designed for adaptive layouts, multitasking, keyboard, pointer, and Pencil/Scribble input where applicable—not merely stretched from iPhone layouts.
+- Apple apps must follow native Apple platform patterns. iPhone Duo, iPadOS 26+, Apple Intelligence, Siri AI, App Intents, and Foundation Models have dedicated references and must be runtime/device gated.
+- Android apps must follow Material 3 Expressive where appropriate, support adaptive Pixel Fold/foldable layouts, and use Gemini Nano, cloud Gemini, or AppFunctions only when the device/API/privacy requirements are satisfied.
+- iPad and foldable apps must be designed for their actual windows, postures, multitasking, and input methods—not merely stretched from phone layouts.
 
 ## Validation
 
