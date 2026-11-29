@@ -3,7 +3,24 @@
 **Applies to:** FileWall, Cash Memer, and future iPadOS consumers  
 **Purpose:** A required product and engineering reference for building a genuinely iPad-optimized experience—not an iPhone screen enlarged to fill a tablet.
 
-This document defines expectations. It does not claim that any consuming app has implemented them. Track actual adoption in `parity/feature-matrix.json` and verify it in the app repository.
+This document defines expectations for iPadOS 26 and later. It does not claim that any consuming app has implemented them. Track actual adoption in `parity/feature-matrix.json` and verify it in the app repository.
+
+For iPhone and iPhone Duo, Apple Intelligence, Siri AI, App Intents, and Foundation Models, see the [Apple platform reference](APPLE_PLATFORM_REFERENCE.md).
+
+## iPadOS 26-specific requirements
+
+Treat iPadOS 26 as a major windowing and productivity platform, not just a visual refresh. Verify the following behaviors on the supported OS release:
+
+- **Windowing:** resizing, moving, tiling, minimizing, closing, and restoring windows; preserve useful size/position and task state where supported.
+- **Exposé and multiple windows:** ensure the app's scenes have independent navigation/document state when multiple windows are supported.
+- **Stage Manager and external displays:** validate window groups, focus, keyboard routing, content reflow, and display transitions.
+- **Menu bar:** provide discoverable app commands and search where a menu bar improves the app's workflow; keep essential actions accessible through touch too.
+- **Background Tasks:** use supported APIs for legitimate long-running work, with progress, cancellation, interruption handling, and clear completion/failure states. Do not assume continuous execution.
+- **Files and Preview workflows:** integrate system file/document interactions and Apple Pencil markup/export workflows without retaining unnecessary file access.
+- **Apple Intelligence:** use system capabilities such as intelligent Shortcuts actions only where available and appropriate. For app-provided AI features and App Intents, follow [Apple platform reference](APPLE_PLATFORM_REFERENCE.md); never assume Apple Intelligence is available on every iPad.
+- **Liquid Glass and system materials:** adopt native system materials and controls where appropriate. Do not recreate the effect with blanket blur/transparency or sacrifice contrast and content legibility.
+
+Apple's iPadOS 26 release introduced a new windowing system, menu bar, expanded background-task capabilities, and enhanced Apple Intelligence and file workflows. The implementation must be tested against the actual target OS and supported device matrix.
 
 ## 1. Design for the window, not the device name
 
