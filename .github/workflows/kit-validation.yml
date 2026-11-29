@@ -1,0 +1,52 @@
+name: Kit validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate-contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Validate JSON contracts
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          languages = json.loads(Path("languages.json").read_text())
+          ask_ai = json.loads(Path("ai/ask-ai.json").read_text())
+
+          entries = languages["languages"]
+          assert entries, "languages.json must contain at least one language"
+          required = {"kotlin", "swift", "android", "ios", "catalog", "menu", "short", "res", "rtl"}
+          for index, language in enumerate(entries):
+              missing = required - language.keys()
+              assert not missing, f"Language entry {index} missing: {sorted(missing)}"
+          for key in ("kotlin", "swift", "android", "ios", "catalog", "res"):
+              values = [entry[key] for entry in entries]
+              assert len(values) == len(set(values)), f"Duplicate {key} identifiers"
+
+          assert ask_ai["schemaVersion"] == 1
+          assert ask_ai["provider"]["transport"] == "server-proxy-only"
+          assert ask_ai["provider"]["clientMayCallProviderDirectly"] is False
+          assert ask_ai["provider"]["apiKeyMayBeShippedInClient"] is False
+          assert ask_ai["privacy"]["defaultContextAccess"] == "deny"
+          assert ask_ai["privacy"]["explicitConsentRequiredBeforeSendingAnyUserFileContent"] is True
+          print(f"Validated {len(entries)} languages and Ask AI contract v{ask_ai['schemaVersion']}")
+          PY
+      - name: Validate generator syntax
+        run: python -m py_compile scripts/generate.py
+
+  build-swift-package:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build LanguageKit
+        run: swift build --package-path ios/LanguageKit
