@@ -1,25 +1,358 @@
 {
   "schemaVersion": 1,
-  "statusValues": ["implemented", "partial", "planned", "not-applicable", "needs-verification"],
-  "platforms": ["android", "ios", "ipados", "watchos"],
-  "features": [
-    {"id":"language-catalog","name":"Shared language catalog","owner":"kit","status":{"android":"implemented","ios":"implemented","ipados":"implemented","watchos":"needs-verification"}},
-    {"id":"language-selector","name":"Native language selector","owner":"kit","status":{"android":"implemented","ios":"implemented","ipados":"implemented","watchos":"needs-verification"}},
-    {"id":"ask-ai-contract","name":"Shared Ask AI contract","owner":"kit","status":{"android":"planned","ios":"planned","ipados":"planned","watchos":"planned"}},
-    {"id":"consent-management","name":"Shared consent semantics","owner":"kit","status":{"android":"planned","ios":"planned","ipados":"planned","watchos":"planned"}},
-    {"id":"settings-schema","name":"Shared settings schema","owner":"kit","status":{"android":"planned","ios":"planned","ipados":"planned","watchos":"planned"}},
-    {"id":"notifications","name":"Notification preference semantics","owner":"kit","status":{"android":"planned","ios":"planned","ipados":"planned","watchos":"planned"}},
-    {"id":"background-sync","name":"Background task and sync semantics","owner":"kit","status":{"android":"planned","ios":"planned","ipados":"planned","watchos":"planned"}},
-    {"id":"core-domain-contracts","name":"Shared domain, date, money, identifier, and error contracts","owner":"kit","status":{"android":"needs-verification","ios":"needs-verification","ipados":"needs-verification","watchos":"needs-verification"}},
-    {"id":"networking-baseline","name":"Typed networking, timeout, cancellation, retry, and redaction baseline","owner":"kit","status":{"android":"needs-verification","ios":"needs-verification","ipados":"needs-verification","watchos":"needs-verification"}},
-    {"id":"design-system","name":"Shared design tokens and native accessibility guidance","owner":"kit","status":{"android":"needs-verification","ios":"needs-verification","ipados":"needs-verification","watchos":"needs-verification"}},
-    {"id":"automated-contract-tests","name":"Shared contract validation","owner":"kit","status":{"android":"needs-verification","ios":"needs-verification","ipados":"needs-verification","watchos":"needs-verification"}},
-    {"id":"versioned-releases","name":"Shared kit semantic version and migration policy","owner":"kit","status":{"android":"needs-verification","ios":"needs-verification","ipados":"needs-verification","watchos":"needs-verification"}},
-    {"id":"ipados-adaptive-layout","name":"Adaptive iPad layouts and multi-column navigation","owner":"consumer-app","status":{"android":"not-applicable","ios":"needs-verification","ipados":"needs-verification","watchos":"not-applicable"}},
-    {"id":"ipados-multitasking","name":"Resizable windows, Stage Manager, scene lifecycle, and state restoration","owner":"consumer-app","status":{"android":"not-applicable","ios":"needs-verification","ipados":"needs-verification","watchos":"not-applicable"}},
-    {"id":"ipados-keyboard-pointer","name":"Hardware keyboard, shortcuts, pointer, and trackpad support","owner":"consumer-app","status":{"android":"not-applicable","ios":"needs-verification","ipados":"needs-verification","watchos":"not-applicable"}},
-    {"id":"ipados-pencil-scribble","name":"Apple Pencil drawing and Scribble text entry where applicable","owner":"consumer-app","status":{"android":"not-applicable","ios":"needs-verification","ipados":"needs-verification","watchos":"not-applicable"}},
-    {"id":"ipados-accessibility","name":"iPadOS VoiceOver, Dynamic Type, RTL, and adaptive accessibility","owner":"consumer-app","status":{"android":"not-applicable","ios":"needs-verification","ipados":"needs-verification","watchos":"not-applicable"}}
+  "statusValues": [
+    "implemented",
+    "partial",
+    "planned",
+    "not-applicable",
+    "needs-verification"
   ],
-  "rule": "Never mark a platform implemented solely because a contract, design reference, or CI validator exists. Verify the consuming app implementation and tests; keep iOS and iPadOS status separate."
+  "platforms": [
+    "android",
+    "android-foldable",
+    "android-tablet",
+    "ios",
+    "iphone-duo",
+    "ipados",
+    "watchos"
+  ],
+  "features": [
+    {
+      "id": "language-catalog",
+      "name": "Shared language catalog",
+      "owner": "kit",
+      "status": {
+        "android": "implemented",
+        "android-foldable": "not-applicable",
+        "android-tablet": "not-applicable",
+        "ios": "implemented",
+        "iphone-duo": "needs-verification",
+        "ipados": "implemented",
+        "watchos": "needs-verification"
+      }
+    },
+    {
+      "id": "language-selector",
+      "name": "Native language selector",
+      "owner": "kit",
+      "status": {
+        "android": "implemented",
+        "android-foldable": "not-applicable",
+        "android-tablet": "not-applicable",
+        "ios": "implemented",
+        "iphone-duo": "needs-verification",
+        "ipados": "implemented",
+        "watchos": "needs-verification"
+      }
+    },
+    {
+      "id": "ask-ai-contract",
+      "name": "Shared Ask AI contract",
+      "owner": "kit",
+      "status": {
+        "android": "planned",
+        "android-foldable": "planned",
+        "android-tablet": "planned",
+        "ios": "planned",
+        "iphone-duo": "planned",
+        "ipados": "planned",
+        "watchos": "planned"
+      }
+    },
+    {
+      "id": "consent-management",
+      "name": "Shared consent semantics",
+      "owner": "kit",
+      "status": {
+        "android": "planned",
+        "android-foldable": "planned",
+        "android-tablet": "planned",
+        "ios": "planned",
+        "iphone-duo": "planned",
+        "ipados": "planned",
+        "watchos": "planned"
+      }
+    },
+    {
+      "id": "settings-schema",
+      "name": "Shared settings schema",
+      "owner": "kit",
+      "status": {
+        "android": "planned",
+        "android-foldable": "planned",
+        "android-tablet": "planned",
+        "ios": "planned",
+        "iphone-duo": "planned",
+        "ipados": "planned",
+        "watchos": "planned"
+      }
+    },
+    {
+      "id": "notifications",
+      "name": "Notification preference semantics",
+      "owner": "kit",
+      "status": {
+        "android": "planned",
+        "android-foldable": "planned",
+        "android-tablet": "planned",
+        "ios": "planned",
+        "iphone-duo": "planned",
+        "ipados": "planned",
+        "watchos": "planned"
+      }
+    },
+    {
+      "id": "background-sync",
+      "name": "Background task and sync semantics",
+      "owner": "kit",
+      "status": {
+        "android": "planned",
+        "android-foldable": "planned",
+        "android-tablet": "planned",
+        "ios": "planned",
+        "iphone-duo": "planned",
+        "ipados": "planned",
+        "watchos": "planned"
+      }
+    },
+    {
+      "id": "core-domain-contracts",
+      "name": "Shared domain, date, money, identifier, and error contracts",
+      "owner": "kit",
+      "status": {
+        "android": "needs-verification",
+        "android-foldable": "needs-verification",
+        "android-tablet": "needs-verification",
+        "ios": "needs-verification",
+        "iphone-duo": "needs-verification",
+        "ipados": "needs-verification",
+        "watchos": "needs-verification"
+      }
+    },
+    {
+      "id": "networking-baseline",
+      "name": "Typed networking, timeout, cancellation, retry, and redaction baseline",
+      "owner": "kit",
+      "status": {
+        "android": "needs-verification",
+        "android-foldable": "needs-verification",
+        "android-tablet": "needs-verification",
+        "ios": "needs-verification",
+        "iphone-duo": "needs-verification",
+        "ipados": "needs-verification",
+        "watchos": "needs-verification"
+      }
+    },
+    {
+      "id": "shared-design-system",
+      "name": "Shared semantic design and accessibility baseline",
+      "owner": "kit",
+      "status": {
+        "android": "needs-verification",
+        "android-foldable": "needs-verification",
+        "android-tablet": "needs-verification",
+        "ios": "needs-verification",
+        "iphone-duo": "needs-verification",
+        "ipados": "needs-verification",
+        "watchos": "needs-verification"
+      }
+    },
+    {
+      "id": "automated-contract-tests",
+      "name": "Shared contract validation",
+      "owner": "kit",
+      "status": {
+        "android": "needs-verification",
+        "android-foldable": "needs-verification",
+        "android-tablet": "needs-verification",
+        "ios": "needs-verification",
+        "iphone-duo": "needs-verification",
+        "ipados": "needs-verification",
+        "watchos": "needs-verification"
+      }
+    },
+    {
+      "id": "versioned-releases",
+      "name": "Shared kit semantic version and migration policy",
+      "owner": "kit",
+      "status": {
+        "android": "needs-verification",
+        "android-foldable": "needs-verification",
+        "android-tablet": "needs-verification",
+        "ios": "needs-verification",
+        "iphone-duo": "needs-verification",
+        "ipados": "needs-verification",
+        "watchos": "needs-verification"
+      }
+    },
+    {
+      "id": "apple-intelligence",
+      "name": "Apple Intelligence app integration",
+      "owner": "consumer-app",
+      "status": {
+        "android": "not-applicable",
+        "android-foldable": "not-applicable",
+        "android-tablet": "not-applicable",
+        "ios": "needs-verification",
+        "iphone-duo": "needs-verification",
+        "ipados": "needs-verification",
+        "watchos": "not-applicable"
+      }
+    },
+    {
+      "id": "siri-ai-app-intents",
+      "name": "Siri AI, App Intents, Spotlight, and Shortcuts integration",
+      "owner": "consumer-app",
+      "status": {
+        "android": "not-applicable",
+        "android-foldable": "not-applicable",
+        "android-tablet": "not-applicable",
+        "ios": "needs-verification",
+        "iphone-duo": "needs-verification",
+        "ipados": "needs-verification",
+        "watchos": "not-applicable"
+      }
+    },
+    {
+      "id": "apple-foundation-models",
+      "name": "Foundation Models framework and runtime fallback",
+      "owner": "consumer-app",
+      "status": {
+        "android": "not-applicable",
+        "android-foldable": "not-applicable",
+        "android-tablet": "not-applicable",
+        "ios": "needs-verification",
+        "iphone-duo": "needs-verification",
+        "ipados": "needs-verification",
+        "watchos": "not-applicable"
+      }
+    },
+    {
+      "id": "iphone-duo-adaptive",
+      "name": "iPhone Duo folded/unfolded layouts and continuity",
+      "owner": "consumer-app",
+      "status": {
+        "android": "not-applicable",
+        "android-foldable": "not-applicable",
+        "android-tablet": "not-applicable",
+        "ios": "not-applicable",
+        "iphone-duo": "needs-verification",
+        "ipados": "not-applicable",
+        "watchos": "not-applicable"
+      }
+    },
+    {
+      "id": "ipados-26-windowing",
+      "name": "iPadOS 26 windowing, tiling, menu bar, Stage Manager, and background tasks",
+      "owner": "consumer-app",
+      "status": {
+        "android": "not-applicable",
+        "android-foldable": "not-applicable",
+        "android-tablet": "not-applicable",
+        "ios": "not-applicable",
+        "iphone-duo": "not-applicable",
+        "ipados": "needs-verification",
+        "watchos": "not-applicable"
+      }
+    },
+    {
+      "id": "ipados-pencil-scribble",
+      "name": "Apple Pencil, PencilKit, and Scribble where applicable",
+      "owner": "consumer-app",
+      "status": {
+        "android": "not-applicable",
+        "android-foldable": "not-applicable",
+        "android-tablet": "not-applicable",
+        "ios": "needs-verification",
+        "iphone-duo": "not-applicable",
+        "ipados": "needs-verification",
+        "watchos": "not-applicable"
+      }
+    },
+    {
+      "id": "gemini-nano",
+      "name": "Gemini Nano / AICore / ML Kit GenAI",
+      "owner": "consumer-app",
+      "status": {
+        "android": "needs-verification",
+        "android-foldable": "needs-verification",
+        "android-tablet": "needs-verification",
+        "ios": "not-applicable",
+        "iphone-duo": "not-applicable",
+        "ipados": "not-applicable",
+        "watchos": "not-applicable"
+      }
+    },
+    {
+      "id": "gemini-cloud",
+      "name": "Cloud Gemini through protected server integration",
+      "owner": "consumer-app",
+      "status": {
+        "android": "needs-verification",
+        "android-foldable": "needs-verification",
+        "android-tablet": "needs-verification",
+        "ios": "not-applicable",
+        "iphone-duo": "not-applicable",
+        "ipados": "not-applicable",
+        "watchos": "not-applicable"
+      }
+    },
+    {
+      "id": "android-appfunctions",
+      "name": "Android AppFunctions and Gemini assistant discovery",
+      "owner": "consumer-app",
+      "status": {
+        "android": "needs-verification",
+        "android-foldable": "needs-verification",
+        "android-tablet": "needs-verification",
+        "ios": "not-applicable",
+        "iphone-duo": "not-applicable",
+        "ipados": "not-applicable",
+        "watchos": "not-applicable"
+      }
+    },
+    {
+      "id": "material-3-expressive",
+      "name": "Material 3 Expressive native Android design adoption",
+      "owner": "consumer-app",
+      "status": {
+        "android": "needs-verification",
+        "android-foldable": "needs-verification",
+        "android-tablet": "needs-verification",
+        "ios": "not-applicable",
+        "iphone-duo": "not-applicable",
+        "ipados": "not-applicable",
+        "watchos": "not-applicable"
+      }
+    },
+    {
+      "id": "pixel-fold-adaptive",
+      "name": "Pixel Fold/foldable cover, inner display, hinge, and posture support",
+      "owner": "consumer-app",
+      "status": {
+        "android": "not-applicable",
+        "android-foldable": "needs-verification",
+        "android-tablet": "not-applicable",
+        "ios": "not-applicable",
+        "iphone-duo": "not-applicable",
+        "ipados": "not-applicable",
+        "watchos": "not-applicable"
+      }
+    },
+    {
+      "id": "android-large-screen",
+      "name": "Android tablet, multi-window, and resizable layout support",
+      "owner": "consumer-app",
+      "status": {
+        "android": "not-applicable",
+        "android-foldable": "not-applicable",
+        "android-tablet": "needs-verification",
+        "ios": "not-applicable",
+        "iphone-duo": "not-applicable",
+        "ipados": "not-applicable",
+        "watchos": "not-applicable"
+      }
+    }
+  ],
+  "rule": "A contract or reference document never proves consumer implementation. Mark features implemented only after app code, runtime availability, privacy behavior, and platform tests are verified. Keep phone, foldable, tablet, iPhone Duo, and iPadOS statuses distinct."
 }
