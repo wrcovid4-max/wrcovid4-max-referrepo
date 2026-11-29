@@ -22,6 +22,10 @@ jobs:
 
           languages = json.loads(Path("languages.json").read_text())
           ask_ai = json.loads(Path("ai/ask-ai.json").read_text())
+          privacy = json.loads(Path("security/privacy-policy.json").read_text())
+          consent = json.loads(Path("security/consent-rules.json").read_text())
+          settings = json.loads(Path("settings/settings-schema.json").read_text())
+          parity = json.loads(Path("parity/feature-matrix.json").read_text())
 
           entries = languages["languages"]
           assert entries, "languages.json must contain at least one language"
@@ -39,7 +43,14 @@ jobs:
           assert ask_ai["provider"]["apiKeyMayBeShippedInClient"] is False
           assert ask_ai["privacy"]["defaultContextAccess"] == "deny"
           assert ask_ai["privacy"]["explicitConsentRequiredBeforeSendingAnyUserFileContent"] is True
-          print(f"Validated {len(entries)} languages and Ask AI contract v{ask_ai['schemaVersion']}")
+          assert privacy["defaultDataAccess"] == "deny"
+          assert consent["schemaVersion"] == 1
+          assert settings["schemaVersion"] == 1
+          assert parity["schemaVersion"] == 1
+          allowed = set(parity["statusValues"])
+          for feature in parity["features"]:
+              assert all(status in allowed for status in feature["status"].values()), feature["id"]
+          print(f"Validated {len(entries)} languages and shared contracts")
           PY
       - name: Validate generator syntax
         run: python -m py_compile scripts/generate.py
