@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "rules": [
+    {
+      "id": "explicit-purpose",
+      "requirement": "Obtain clear user consent for optional processing and explain its purpose.",
+      "mandatory": true
+    },
+    {
+      "id": "specific-scope",
+      "requirement": "Consent applies only to the content, operation, and duration described at the time of approval.",
+      "mandatory": true
+    },
+    {
+      "id": "no-silent-escalation",
+      "requirement": "A new permission or broader content scope requires a new consent step.",
+      "mandatory": true
+    },
+    {
+      "id": "cancel-before-action",
+      "requirement": "Allow cancellation before optional data leaves the device or an irreversible operation begins.",
+      "mandatory": true
+    },
+    {
+      "id": "revocation",
+      "requirement": "Provide a discoverable way to revoke optional consent and stop future processing.",
+      "mandatory": true
+    },
+    {
+      "id": "denial-path",
+      "requirement": "When practical, preserve core app functionality when optional permission is denied.",
+      "mandatory": true
+    },
+    {
+      "id": "protected-content",
+      "requirement": "Hidden, protected, private, or otherwise sensitive content requires separate explicit consent before external processing.",
+      "mandatory": true
+    }
+  ],
+  "platforms": ["android", "ios", "ipados", "watchos"]
+}
