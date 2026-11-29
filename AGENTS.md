@@ -27,3 +27,11 @@ This rule applies regardless of task size: a one-line fix, a UI adjustment, a bu
 ## Verification
 
 Run the checks documented in `docs/SHARED_PLATFORM_ROADMAP.md` and the repository CI workflow. If a platform build cannot be run because its toolchain or project wrapper is absent, report that limitation rather than claiming a successful build.
+
+## Additional shared foundations
+
+- Security and privacy requirements live in `security/privacy-policy.json`, `security/consent-rules.json`, and `security/THREAT_MODEL.md`.
+- Cross-platform implementation status is tracked in `parity/feature-matrix.json`; follow `parity/PARITY_RULES.md`.
+- Shared settings semantics are defined in `settings/settings-schema.json`.
+- Notification and background-work semantics are defined in `docs/NOTIFICATIONS_AND_BACKGROUND.md`.
+- Review these files before changing security, consent, settings, notifications, background work, or platform parity in any consuming app.
