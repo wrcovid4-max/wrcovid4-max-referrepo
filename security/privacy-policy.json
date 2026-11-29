@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "defaultDataAccess": "deny",
+  "principles": {
+    "dataMinimization": true,
+    "purposeLimitation": true,
+    "userControl": true,
+    "secureByDefault": true,
+    "platformParity": true
+  },
+  "storage": {
+    "sensitiveDataMustUsePlatformSecureStorage": true,
+    "secretsMustNeverBeStoredInPlaintext": true,
+    "temporaryFilesMustBeCleanedUp": true,
+    "retentionMustBeDocumented": true,
+    "deletionMustIncludeAppManagedCopies": true
+  },
+  "network": {
+    "httpsRequired": true,
+    "certificateValidationRequired": true,
+    "credentialsMustNeverBeLogged": true,
+    "sensitivePayloadLoggingForbidden": true,
+    "serverMustValidateAuthorization": true
+  },
+  "permissions": {
+    "requestJustInTime": true,
+    "explainPurposeBeforeRequest": true,
+    "supportDenialWithoutAppCrash": true,
+    "doNotRequestBroadAccessWhenScopedAccessSuffices": true
+  },
+  "analytics": {
+    "disabledUnlessDocumentedAndDisclosed": true,
+    "excludeFileContents": true,
+    "excludeCredentials": true,
+    "respectUserOptOut": true
+  },
+  "incidentHandling": {
+    "documentSecurityIncidents": true,
+    "revokeExposedCredentialsImmediately": true,
+    "notifyUsersWhenRequiredByApplicableLaw": true
+  }
+}
