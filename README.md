@@ -41,3 +41,12 @@ This repository is the source of truth for shared behavior and contracts used by
 - [Kit validation workflow](.github/workflows/kit-validation.yml) validates shared JSON/Python contracts and builds the Swift package.
 
 Do not ship provider API keys in client apps. Ask AI must use an authenticated server-side proxy and enforce consent and privacy rules on the server.
+
+## Shared foundations
+
+- **Security and privacy:** `security/privacy-policy.json`, `security/consent-rules.json`, and `security/THREAT_MODEL.md`.
+- **Feature parity:** `parity/feature-matrix.json` and `parity/PARITY_RULES.md`.
+- **Settings:** `settings/settings-schema.json`.
+- **Notifications and background work:** `docs/NOTIFICATIONS_AND_BACKGROUND.md`.
+
+These are shared contracts and requirements. A contract does not prove that a consuming app has implemented the behavior; use the parity matrix and platform tests to verify adoption.
