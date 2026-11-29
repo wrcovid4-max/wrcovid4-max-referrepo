@@ -22,7 +22,10 @@ Before making any change to FileWall, Cash Memer, or another app that consumes t
 - `settings/settings-schema.json` defines shared setting semantics.
 - `docs/NOTIFICATIONS_AND_BACKGROUND.md` defines notification and background-work semantics.
 - `parity/feature-matrix.json` tracks verified consumer adoption. Follow `parity/PARITY_RULES.md`.
-- `docs/IPADOS_OPTIMIZATION_REFERENCE.md` is the required iPad-specific layout, navigation, multitasking, keyboard, pointer, Pencil, Scribble, and accessibility reference.
+- `docs/APPLE_PLATFORM_REFERENCE.md` governs iPhone, iPhone Duo foldable behavior, Apple Intelligence, Siri AI, App Intents, Foundation Models, and iPadOS 26 platform integration.
+- `docs/ANDROID_PLATFORM_REFERENCE.md` governs Gemini/Gemini Nano, Android AppFunctions, Material 3 Expressive adoption boundaries, Pixel Fold/foldables, and adaptive Android.
+- `design-system/ANDROID_M3_EXPRESSIVE.md` is the Android-only Material 3 Expressive design reference.
+- `docs/IPADOS_OPTIMIZATION_REFERENCE.md` is the required iPadOS 26+ layout, windowing, multitasking, keyboard, pointer, Pencil, Scribble, and accessibility reference.
 - `docs/VERSIONING_AND_RELEASES.md`, `VERSION`, and `CHANGELOG.md` govern compatibility and releases.
 
 ## Security rules
