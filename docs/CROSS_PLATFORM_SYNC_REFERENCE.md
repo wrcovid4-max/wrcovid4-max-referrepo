@@ -201,6 +201,14 @@ Report counts separately for records uploaded/downloaded, file payloads uploaded
 
 These are observations from source inspection, not claims that the listed work is complete:
 
+### 2026-11-30 follow-up implementation
+
+Cash Memer Android now persists a UUID `syncId` on products and members while retaining the existing numeric Room primary keys (Room v10 → v11 migration backfills UUIDs). Firestore product/member documents use those stable UUIDs, and iOS recognises the shared UUID fields and no longer suppresses product/member writes merely because a record originated on Android. Receipt sync also carries the member UUID alongside Android's local numeric member ID, and restore imports members before receipts so those links can be resolved on the receiving device.
+
+FileWall cloud blobs now use a versioned authenticated chunk container across Android, iOS and Web: `FWIOS002` + a per-file 16-byte salt, followed by ordered AES-256-GCM records with authenticated record type/index and an authenticated final record. Each data chunk is at most 1 MiB. PBKDF2-HMAC-SHA256 remains at 210,000 iterations. Old single-envelope Android/iOS/Web blobs remain readable through legacy decrypt paths. Android and iOS native cloud transfers operate on files rather than whole-file byte arrays; Web encrypts/decrypts Blob slices and uses resumable Storage uploads. Web relies on per-chunk GCM authentication rather than computing a second whole-file digest in memory.
+
+These changes establish stable product/member identity and a common streaming cipher format, but do not by themselves prove live Firebase/device interoperability. Deletion/tombstone parity, migration testing against real pre-existing databases, and end-to-end transfers across all three platforms still require verification.
+
 ### Cash Memer implementation update (2026-11-30)
 
 A follow-up Android change now pulls and merges remote product and member documents when they have a valid positive Android numeric ID, compares their update stamps, and pushes only local product/member rows newer than the remote version. Android member rows now have an `updatedAt` field with a Room v9 → v10 migration; existing rows initialize it from `createdAt`. The Android importer intentionally skips UUID-only documents rather than assigning unsafe local IDs. This is an incremental Android-side improvement, not full cross-platform entity identity or deletion parity.
