@@ -352,6 +352,34 @@
         "ipados": "not-applicable",
         "watchos": "not-applicable"
       }
+    },
+    {
+      "id": "cashmemer-full-data-sync",
+      "name": "Cash Memer receipts, members, products, price lists, relationships, and tombstones sync Android ↔ iOS",
+      "owner": "consumer-app",
+      "status": {
+        "android": "partial",
+        "android-foldable": "needs-verification",
+        "android-tablet": "needs-verification",
+        "ios": "partial",
+        "iphone-duo": "needs-verification",
+        "ipados": "needs-verification",
+        "watchos": "not-applicable"
+      }
+    },
+    {
+      "id": "filewall-all-format-sync",
+      "name": "FileWall encrypted, integrity-verified arbitrary-format file and vault sync across Android, iOS, and Web",
+      "owner": "consumer-app",
+      "status": {
+        "android": "partial",
+        "android-foldable": "needs-verification",
+        "android-tablet": "needs-verification",
+        "ios": "partial",
+        "iphone-duo": "needs-verification",
+        "ipados": "needs-verification",
+        "watchos": "not-applicable"
+      }
     }
   ],
   "rule": "A contract or reference document never proves consumer implementation. Mark features implemented only after app code, runtime availability, privacy behavior, and platform tests are verified. Keep phone, foldable, tablet, iPhone Duo, and iPadOS statuses distinct."
