@@ -2,6 +2,11 @@
 
 All notable changes to Referrepo are documented here.
 
+## [Unreleased]
+
+### Added
+- Cross-platform sync reference for Cash Memer receipts, members, products, and price lists, plus FileWall arbitrary-format encrypted file transfers, identity migration, integrity checks, and end-to-end acceptance tests.
+
 ## [0.1.0] - 2026-11-29
 
 ### Added
