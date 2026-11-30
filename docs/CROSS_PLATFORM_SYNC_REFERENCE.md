@@ -201,6 +201,10 @@ Report counts separately for records uploaded/downloaded, file payloads uploaded
 
 These are observations from source inspection, not claims that the listed work is complete:
 
+### Cash Memer implementation update (2026-11-30)
+
+A follow-up Android change now pulls and merges remote product and member documents when they have a valid positive Android numeric ID, compares their update stamps, and pushes only local product/member rows newer than the remote version. Android member rows now have an `updatedAt` field with a Room v9 → v10 migration; existing rows initialize it from `createdAt`. The Android importer intentionally skips UUID-only documents rather than assigning unsafe local IDs. This is an incremental Android-side improvement, not full cross-platform entity identity or deletion parity.
+
 ### Cash Memer
 - Android's current Firebase sync path has receipt, product, and member serializers and local Room DAOs for all three entity types.
 - The inspected Android sync implementation includes receipt import/merge, but member and product cloud reconciliation is not yet demonstrated as complete in both directions.
