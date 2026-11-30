@@ -201,6 +201,12 @@ Report counts separately for records uploaded/downloaded, file payloads uploaded
 
 These are observations from source inspection, not claims that the listed work is complete:
 
+### Logout and repeat-sync behavior
+
+Signing out is a **local-device reset**, not a cloud-account deletion. Android and iOS stop sync listeners/authentication first, then clear local receipts and line items/history, members, products, currency-rate cache, and in-progress receipt drafts. Android also clears locally saved AI chat history and resets local preferences; iOS resets its local preferences and Core Data store. The Firestore account data and exported backup files are not deleted by sign-out. Signing back into the same account can therefore restore cloud-backed records through normal sync.
+
+Repeated sync must be idempotent: stable record IDs map to the same Firestore document, unchanged records do not get a new modification timestamp during a full push, overlapping Android sync operations are serialized, and one Core Data save batches/deduplicates receipt uploads so a receipt with multiple changed line items is sent only once.
+
 ### 2026-11-30 follow-up implementation
 
 Cash Memer Android now persists a UUID `syncId` on products and members while retaining the existing numeric Room primary keys (Room v10 → v11 migration backfills UUIDs). Firestore product/member documents use those stable UUIDs, and iOS recognises the shared UUID fields and no longer suppresses product/member writes merely because a record originated on Android. Receipt sync also carries the member UUID alongside Android's local numeric member ID, and restore imports members before receipts so those links can be resolved on the receiving device.
