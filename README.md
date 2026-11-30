@@ -11,6 +11,7 @@ Shared reference kit and cross-platform contracts for FileWall, Cash Memer, and 
 - [Design tokens](design-system/design-tokens.json) and [platform guidelines](design-system/PLATFORM_GUIDELINES.md).
 - [Settings schema](settings/settings-schema.json).
 - [Notifications and background work](docs/NOTIFICATIONS_AND_BACKGROUND.md).
+- [Cross-platform sync reference](docs/CROSS_PLATFORM_SYNC_REFERENCE.md) — complete Cash Memer entity sync and FileWall all-format encrypted file synchronization, migration, integrity, and acceptance tests.
 - [Feature parity matrix](parity/feature-matrix.json) and [parity rules](parity/PARITY_RULES.md).
 - [Apple platform reference](docs/APPLE_PLATFORM_REFERENCE.md) — iPhone, iPhone Duo, iPadOS 26, Apple Intelligence, Siri AI, App Intents, and Foundation Models.
 - [Android platform reference](docs/ANDROID_PLATFORM_REFERENCE.md) — Gemini, Gemini Nano, AppFunctions, Pixel Fold/foldables, and adaptive Android.
