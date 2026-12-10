@@ -88,3 +88,10 @@ Recorded commit:
 4. When adding seasonal audio, gate it with the matching audio switch rather than a visual decoration flag.
 5. Preserve compatibility aliases until all consumers have migrated.
 6. Update this reference when defaults, source paths, or consumer commits change.
+
+
+## Approved Christmas version (CashMemerAS)
+
+The approved Christmas artwork is saved in `examples/cashmemer-christmas-decor/` (trees and lights, Santa and
+reindeer flyby, Santa on a rope, snowfall). It shows until 29 December; the New Year theme takes over on 30 December
+(`Holiday.isNewYearSeason()`). If an older or different Christmas version appears in the app, restore these files.

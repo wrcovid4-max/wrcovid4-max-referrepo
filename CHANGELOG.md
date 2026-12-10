@@ -21,3 +21,5 @@ All notable changes to Referrepo are documented here.
 ### Notes
 - This is a reference-kit release, not proof that consuming apps have adopted every contract.
 - Ask AI remains a contract/architecture reference until a secure backend and app integrations are implemented and verified.
+
+- Saved the approved CashMemerAS Christmas decor in `examples/cashmemer-christmas-decor/` and documented the 30 December hand-over to the New Year theme.
