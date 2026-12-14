@@ -1,5 +1,7 @@
 # Repository-first instructions
 
+Need a map of this repository? See the [README](README.md#repository-map) and the [documentation index](docs/README.md).
+
 ## Mandatory first step for every consuming-app task
 
 Before making any change to FileWall, Cash Memer, or another app that consumes this kit:
